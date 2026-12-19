@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gemini Desktop</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div id="shell-root" data-fancy="true" data-backdrop="acrylic" data-theme="dark" data-maximized="false">
+      <!-- 8 invisible edge/corner resize handles -->
+      <div class="resize-handle resize-n" data-dir="North"></div>
+      <div class="resize-handle resize-s" data-dir="South"></div>
+      <div class="resize-handle resize-w" data-dir="West"></div>
+      <div class="resize-handle resize-e" data-dir="East"></div>
+      <div class="resize-handle resize-nw" data-dir="NorthWest"></div>
+      <div class="resize-handle resize-ne" data-dir="NorthEast"></div>
+      <div class="resize-handle resize-sw" data-dir="SouthWest"></div>
+      <div class="resize-handle resize-se" data-dir="SouthEast"></div>
+
+      <!-- Custom 36px Titlebar -->
+      <header id="titlebar">
+        <div id="drag-region">
+          <div class="app-brand">
+            <img id="app-brand-icon" class="gemini-spark" src="icons/color.png" width="16" height="16" alt="" draggable="false" />
+            <span class="app-title">Gemini Desktop</span>
+            <button
+              id="pin-badge"
+              class="pin-badge"
+              type="button"
+              hidden
+              title="Sempre in primo piano (Ctrl+Shift+P per disattivare)"
+            >
+              Pinned
+            </button>
+          </div>
+        </div>
+
+        <div class="window-controls">
+          <div id="toolbar-actions" class="toolbar-actions">
+            <div id="toolbar-item-apps" class="toolbar-item-apps" data-toolbar-id="apps">
+              <div id="apps-expanded-list" class="apps-expanded-list"></div>
+              <button
+                id="apps-menu-btn"
+                class="win-btn apps-menu-btn"
+                type="button"
+                title="App esterne"
+                aria-label="App esterne"
+                hidden
+              >
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="7" height="7" rx="1.5" />
+                  <rect x="14" y="3" width="7" height="7" rx="1.5" />
+                  <rect x="3" y="14" width="7" height="7" rx="1.5" />
+                  <rect x="14" y="14" width="7" height="7" rx="1.5" />
+                </svg>
+              </button>
+            </div>
+
+            <div
+              id="view-mode-toggle"
+              class="view-mode-pill"
+              data-toolbar-id="view_mode"
+              data-mode="pc"
+              data-show-labels="false"
+              role="group"
+              aria-label="Modalità visualizzazione"
+            >
+              <span class="view-mode-thumb" aria-hidden="true"></span>
+              <button
+                id="view-mode-pc"
+                class="view-mode-btn active"
+                type="button"
+                data-mode="pc"
+                title="Visualizzazione Desktop"
+                aria-label="Visualizzazione Desktop"
+                aria-pressed="true"
+              >
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="3" width="20" height="14" rx="2" ry="2" />
+                  <line x1="8" y1="21" x2="16" y2="21" />
+                  <line x1="12" y1="17" x2="12" y2="21" />
+                </svg>
+                <span class="view-mode-label">Desktop</span>
+              </button>
+              <button
+                id="view-mode-phone"
+                class="view-mode-btn"
+                type="button"
+                data-mode="phone"
+                title="Visualizzazione Mobile"
+                aria-label="Visualizzazione Mobile"
+                aria-pressed="false"
+              >
+                <svg width="12.5" height="12.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="6" y="2" width="12" height="20" rx="2.5" ry="2.5" />
+                  <line x1="11" y1="18" x2="13" y2="18" />
+                </svg>
+                <span class="view-mode-label">Mobile</span>
+              </button>
+            </div>
+
+            <button
+              id="perf-btn"
+              class="win-btn perf-btn"
+              data-toolbar-id="perf"
+              type="button"
+              title="Prestazioni"
+              aria-label="Prestazioni"
+            >
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 12h-4l-3 7-6-14-3 7H2" />
+              </svg>
+            </button>
+
+            <button
+              id="downloads-btn"
+              class="win-btn downloads-btn"
+              data-toolbar-id="downloads"
+              type="button"
+              title="Download"
+              aria-label="Download"
+            >
+              <svg class="dl-ring-svg" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+                <circle class="dl-ring-track" cx="12" cy="12" r="10" />
+                <circle id="dl-ring-fill" class="dl-ring-fill" cx="12" cy="12" r="10" />
+              </svg>
+              <svg class="dl-icon-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3v12" />
+                <path d="m7 10 5 5 5-5" />
+                <path d="M5 19h14" />
+              </svg>
+            </button>
+
+            <button
+              id="settings-btn"
+              class="win-btn settings-btn"
+              data-toolbar-id="settings"
+              type="button"
+              title="Impostazioni"
+              aria-label="Impostazioni"
+            >
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="3"></circle>
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.09a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.09a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+              </svg>
+            </button>
+          </div>
+
+          <button
+            id="overflow-menu-btn"
+            class="win-btn overflow-menu-btn"
+            type="button"
+            title="Altri comandi"
+            aria-label="Altri comandi"
+            hidden
+          >
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <circle cx="12" cy="5.5" r="1.9" />
+              <circle cx="12" cy="12" r="1.9" />
+              <circle cx="12" cy="18.5" r="1.9" />
+            </svg>
+          </button>
+
+          <span class="controls-sep" aria-hidden="true"></span>
+
+          <button id="min-btn" class="win-btn" type="button" title="Riduci a icona" aria-label="Riduci a icona">
+            <svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round">
+              <line x1="2.2" y1="6" x2="9.8" y2="6" />
+            </svg>
+          </button>
+
+          <button id="max-btn" class="win-btn" type="button" title="Ingrandisci" aria-label="Ingrandisci">
+            <svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round">
+              <rect x="2.2" y="2.2" width="7.6" height="7.6" rx="1.2" />
+            </svg>
+          </button>
+
+          <button id="close-btn" class="win-btn close-btn" type="button" title="Chiudi" aria-label="Chiudi">
+            <svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round">
+              <line x1="2.8" y1="2.8" x2="9.2" y2="9.2" />
+              <line x1="9.2" y1="2.8" x2="2.8" y2="9.2" />
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Gemini WebView sits over this region -->
+      <main id="viewport-frame"></main>
+    </div>
+
+    <script src="shell.js"></script>
+  </body>
+</html>

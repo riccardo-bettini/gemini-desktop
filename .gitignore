@@ -1,0 +1,14 @@
+# Rust / Tauri build artifacts
+src-tauri/target/
+src-tauri/gen/
+
+# Signing keys (NEVER commit)
+*.key
+*.key.pub
+
+# Local recordings & temporary files
+Registrazioni video bug/
+*.log
+*.tmp
+.DS_Store
+Thumbs.db

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Download</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="popover-page">
+    <div id="downloads-root" class="downloads-popover" data-theme="dark">
+      <header class="downloads-header">
+        <div class="downloads-title-wrap">
+          <span class="dl-header-icon" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3v12" />
+              <path d="m7 10 5 5 5-5" />
+              <path d="M5 19h14" />
+            </svg>
+          </span>
+          <span>Download</span>
+          <span id="downloads-count-badge" class="dl-count-badge" hidden>0</span>
+        </div>
+        <button id="clear-downloads-btn" class="popover-text-btn" type="button" title="Rimuovi completati e annullati">
+          Pulisci
+        </button>
+      </header>
+
+      <div id="downloads-list" class="downloads-list"></div>
+
+      <div id="downloads-empty" class="downloads-empty" hidden>
+        <div class="dl-empty-icon-wrap" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3v12" />
+            <path d="m7 10 5 5 5-5" />
+            <path d="M5 19h14" />
+          </svg>
+        </div>
+        <div class="downloads-empty-title">Nessun download</div>
+        <div class="downloads-empty-sub">I file scaricati da Gemini appariranno qui</div>
+      </div>
+    </div>
+
+    <script src="downloads.js"></script>
+  </body>
+</html>

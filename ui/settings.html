@@ -1,0 +1,916 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Impostazioni - Gemini Desktop</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="settings-page">
+    <div id="shell-root" data-theme="dark">
+      <div id="settings-overlay">
+        <div id="settings-modal" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+          <aside class="settings-sidebar" id="settings-sidebar">
+            <div class="sidebar-header">
+              <button
+                id="sidebar-toggle-btn"
+                class="sidebar-toggle-btn"
+                type="button"
+                title="Comprimi/Espandi menu"
+                aria-label="Comprimi o espandi il menu laterale"
+              >
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="4" width="18" height="16" rx="3" />
+                  <line x1="9" y1="4" x2="9" y2="20" />
+                </svg>
+              </button>
+              <span class="settings-header-title" id="settings-title">Impostazioni</span>
+            </div>
+
+            <nav class="settings-nav">
+              <button class="nav-item active" data-tab="generali" type="button" title="Generali">
+                <span class="nav-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="3" />
+                    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+                  </svg>
+                </span>
+                <span class="nav-label">Generali</span>
+              </button>
+
+              <button class="nav-item" data-tab="aspetto" type="button" title="Aspetto">
+                <span class="nav-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="13.5" cy="6.5" r=".5" fill="currentColor" />
+                    <circle cx="17.5" cy="10.5" r=".5" fill="currentColor" />
+                    <circle cx="8.5" cy="7.5" r=".5" fill="currentColor" />
+                    <circle cx="6.5" cy="12.5" r=".5" fill="currentColor" />
+                    <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z" />
+                  </svg>
+                </span>
+                <span class="nav-label">Aspetto</span>
+              </button>
+
+              <button class="nav-item" data-tab="barra" type="button" title="Barra e App">
+                <span class="nav-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="4" width="18" height="16" rx="2.5" />
+                    <line x1="3" y1="9.5" x2="21" y2="9.5" />
+                    <line x1="7" y1="6.75" x2="7.01" y2="6.75" />
+                    <line x1="10.5" y1="6.75" x2="10.51" y2="6.75" />
+                    <rect x="7" y="13" width="4" height="4" rx="1" />
+                    <rect x="13" y="13" width="4" height="4" rx="1" />
+                  </svg>
+                </span>
+                <span class="nav-label">Barra &amp; App</span>
+              </button>
+
+              <button class="nav-item" data-tab="audio-download" type="button" title="Audio e Download">
+                <span class="nav-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z" />
+                    <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+                    <line x1="12" y1="19" x2="12" y2="23" />
+                    <line x1="8" y1="23" x2="16" y2="23" />
+                  </svg>
+                </span>
+                <span class="nav-label">Audio &amp; Download</span>
+              </button>
+
+              <button class="nav-item" data-tab="privacy" type="button" title="Privacy e autorizzazioni">
+                <span class="nav-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                  </svg>
+                </span>
+                <span class="nav-label">Privacy e permessi</span>
+              </button>
+
+              <button class="nav-item" data-tab="scorciatoie" type="button" title="Scorciatoie da tastiera">
+                <span class="nav-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="4" width="20" height="16" rx="2" />
+                    <path d="M6 8h.01M10 8h.01M14 8h.01M18 8h.01M8 12h.01M12 12h.01M16 12h.01M7 16h10" />
+                  </svg>
+                </span>
+                <span class="nav-label">Scorciatoie</span>
+              </button>
+
+              <button class="nav-item" data-tab="sviluppatore" type="button" title="Sviluppatore">
+                <span class="nav-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="16 18 22 12 16 6" />
+                    <polyline points="8 6 2 12 8 18" />
+                  </svg>
+                </span>
+                <span class="nav-label">Sviluppatore</span>
+              </button>
+
+              <button class="nav-item" data-tab="info" type="button" title="Informazioni">
+                <span class="nav-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10" />
+                    <line x1="12" y1="16" x2="12" y2="12" />
+                    <line x1="12" y1="8" x2="12.01" y2="8" />
+                  </svg>
+                </span>
+                <span class="nav-label">Informazioni</span>
+              </button>
+            </nav>
+          </aside>
+
+          <section class="settings-content">
+            <header class="settings-topbar">
+              <div class="topbar-title-wrap">
+                <h2 id="tab-heading">Generali</h2>
+              </div>
+              <button id="close-settings-btn" class="win-btn" type="button" title="Chiudi impostazioni">
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+                  <line x1="2.8" y1="2.8" x2="9.2" y2="9.2" />
+                  <line x1="9.2" y1="2.8" x2="2.8" y2="9.2" />
+                </svg>
+              </button>
+            </header>
+
+            <div class="settings-body">
+              <!-- TAB: GENERALI -->
+              <div class="tab-panel active" data-panel="generali">
+                <div class="settings-group">
+                  <div class="settings-group-title">Avvio e finestra</div>
+                  <div class="settings-card">
+                    <div class="setting-row">
+                      <div class="setting-info">
+                        <div class="setting-label">Apri all'accesso</div>
+                        <div class="setting-desc">Avvia Gemini Desktop automaticamente all'accensione di Windows</div>
+                      </div>
+                      <label class="switch">
+                        <input type="checkbox" id="set-autostart" />
+                        <span class="slider"></span>
+                      </label>
+                    </div>
+
+                    <div class="setting-row">
+                      <div class="setting-info">
+                        <div class="setting-label">Nascondi nella Tray alla chiusura</div>
+                        <div class="setting-desc">Riduce l'app nell'area di notifica invece di chiuderla</div>
+                      </div>
+                      <label class="switch">
+                        <input type="checkbox" id="set-hide-on-close" />
+                        <span class="slider"></span>
+                      </label>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="settings-group">
+                  <div class="settings-group-title">Scorciatoie da tastiera</div>
+                  <div class="settings-card">
+                    <div class="setting-row">
+                      <div class="setting-info">
+                        <div class="setting-label">Scorciatoia globale</div>
+                        <div class="setting-desc">Premi questa combinazione ovunque per mostrare o nascondere l'app</div>
+                      </div>
+                      <div id="select-global-shortcut" class="custom-select-mount"></div>
+                    </div>
+
+                    <div class="setting-row" id="row-custom-shortcut" hidden>
+                      <div class="setting-info">
+                        <div class="setting-label">Combinazione personalizzata</div>
+                        <div class="setting-desc">Clicca sul riquadro e premi i tasti desiderati (es. Ctrl + Alt + G)</div>
+                      </div>
+                      <button type="button" id="shortcut-recorder" class="shortcut-recorder">
+                        <span class="shortcut-keys" id="shortcut-keys-display"></span>
+                      </button>
+                    </div>
+
+                    <div class="setting-row">
+                      <div class="setting-info">
+                        <div class="setting-label">Disattiva a schermo intero</div>
+                        <div class="setting-desc">Evita attivazioni accidentali durante giochi o video fullscreen</div>
+                      </div>
+                      <label class="switch">
+                        <input type="checkbox" id="set-disable-fullscreen" />
+                        <span class="slider"></span>
+                      </label>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- TAB: ASPETTO -->
+              <div class="tab-panel" data-panel="aspetto">
+                <div class="settings-group">
+                  <div class="settings-group-title">Icona app</div>
+                  <div class="settings-card">
+                    <div class="setting-row icon-picker-row">
+                      <div class="setting-info">
+                        <div class="setting-label">Stile icona</div>
+                        <div class="setting-desc">Sincronizzata tra barra del titolo, Taskbar, Tray e collegamenti Windows</div>
+                      </div>
+                      <div id="app-icon-picker" class="icon-picker-grid" role="radiogroup" aria-label="Scegli l'icona dell'app"></div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="settings-group">
+                  <div class="settings-group-title">Finestra e tema</div>
+                  <div class="settings-card">
+                    <div class="setting-row">
+                      <div class="setting-info">
+                        <div class="setting-label">Fancy style</div>
+                        <div class="setting-desc">Cornice con angoli stondati e bordo sfumato attorno a Gemini</div>
+                      </div>
+                      <label class="switch">
+                        <input type="checkbox" id="set-fancy-style" />
+                        <span class="slider"></span>
+                      </label>
+                    </div>
+
+                    <div class="setting-row">
+                      <div class="setting-info">
+                        <div class="setting-label">Tema</div>
+                        <div class="setting-desc">Sincronizzato bidirezionalmente con il tema di Gemini</div>
+                      </div>
+                      <div id="select-theme-mode" class="custom-select-mount"></div>
+                    </div>
+
+                    <div class="setting-row">
+                      <div class="setting-info">
+                        <div class="setting-label">Sfondo e trasparenza</div>
+                        <div class="setting-desc">Effetto finestra Windows 11, colore piatto o sfumatura Zen</div>
+                      </div>
+                      <div id="select-backdrop-mode" class="custom-select-mount"></div>
+                    </div>
+
+                    <div class="setting-row" id="row-flat-hex" hidden>
+                      <div class="setting-info">
+                        <div class="setting-label">Colore piatto (HEX)</div>
+                        <div class="setting-desc">Scegli il colore della cornice quando lo sfondo è piatto</div>
+                      </div>
+                      <div class="hex-group">
+                        <button type="button" id="flat-color-trigger" class="color-swatch-btn" aria-haspopup="dialog" aria-expanded="false" title="Apri selettore colore">
+                          <span id="flat-color-swatch-fill" class="color-swatch-fill"></span>
+                        </button>
+                        <input type="text" id="set-flat-color-text" class="text-input hex-text" maxlength="7" spellcheck="false" />
+                      </div>
+                    </div>
+
+                    <div class="setting-row" id="row-flat-opacity" hidden>
+                      <div class="setting-info">
+                        <div class="setting-label">Trasparenza colore piatto</div>
+                        <div class="setting-desc">Regola l'opacità dello sfondo rispetto al desktop sottostante</div>
+                      </div>
+                      <div class="opacity-slider-group">
+                        <input type="range" id="set-flat-opacity" class="zen-range opacity-range" min="0" max="100" step="1" value="100" />
+                        <span id="flat-opacity-val" class="opacity-val">100%</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Zen Browser Gradient Picker (2 colonne) -->
+                <div id="zen-gradient-panel" class="zen-panel" hidden>
+                  <div class="zen-grid">
+                    <!-- Colonna sinistra: Ruota colori -->
+                    <div class="zen-col-left">
+                      <div id="zen-wheel" class="zen-wheel">
+                        <div class="zen-wheel-grid"></div>
+                        <div class="zen-tone-bar">
+                          <button type="button" class="zen-icon-btn" data-tone="auto" title="Tono Automatico">✦</button>
+                          <button type="button" class="zen-icon-btn" data-tone="light" title="Tono Chiaro">☀</button>
+                          <button type="button" class="zen-icon-btn active" data-tone="dark" title="Tono Scuro">☾</button>
+                        </div>
+                        <div id="zen-dots-layer" class="zen-dots-layer"></div>
+                        <div class="zen-bottom-bar">
+                          <button type="button" id="zen-add-dot" class="zen-icon-btn" title="Aggiungi punto (max 3)">+</button>
+                          <button type="button" id="zen-remove-dot" class="zen-icon-btn" title="Rimuovi punto (min 1)">−</button>
+                          <button type="button" id="zen-harmony-btn" class="zen-icon-btn" title="Cambia armonia colori">⛬</button>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Colonna destra: Anteprima, Punti, Armonia, Preset e Controlli -->
+                    <div class="zen-col-right">
+                      <div id="zen-live-preview" class="zen-live-preview">
+                        <span class="zen-preview-badge" id="zen-harmony-label">Analoghi • 3 punti</span>
+                      </div>
+
+                      <div class="zen-section-label">Punti colore</div>
+                      <div id="zen-dots-list" class="zen-dots-list"></div>
+
+                      <div class="zen-section-label">Armonia</div>
+                      <div id="zen-harmony-pills" class="zen-harmony-pills">
+                        <button type="button" class="zen-pill" data-harmony="analogous">Analoghi</button>
+                        <button type="button" class="zen-pill" data-harmony="complementary">Complementari</button>
+                        <button type="button" class="zen-pill" data-harmony="triadic">Triadici</button>
+                        <button type="button" class="zen-pill" data-harmony="split">Divisi</button>
+                        <button type="button" class="zen-pill" data-harmony="free">Libero</button>
+                      </div>
+
+                      <div class="zen-presets" id="zen-presets">
+                        <button type="button" class="zen-preset" data-hue="32" data-tone="light" style="background:#f1e8df" title="Crema"></button>
+                        <button type="button" class="zen-preset" data-hue="338" data-tone="light" style="background:#f49bb7" title="Rosa"></button>
+                        <button type="button" class="zen-preset" data-hue="292" data-tone="dark" style="background:#9d6b9c" title="Prugna"></button>
+                        <button type="button" class="zen-preset" data-hue="354" data-tone="dark" style="background:#ea525d" title="Corallo"></button>
+                        <button type="button" class="zen-preset" data-hue="18" data-tone="dark" style="background:#f27c4d" title="Tramonto"></button>
+                        <button type="button" class="zen-preset" data-hue="45" data-tone="light" style="background:#f4cb54" title="Ambra"></button>
+                        <button type="button" class="zen-preset" data-hue="148" data-tone="dark" style="background:#37db8c" title="Smeraldo"></button>
+                        <button type="button" class="zen-preset" data-hue="198" data-tone="dark" style="background:#6abce2" title="Oceano"></button>
+                        <button type="button" class="zen-preset" data-hue="235" data-tone="dark" style="background:#696d98" title="Indaco"></button>
+                      </div>
+
+                      <div class="zen-controls-row">
+                        <div class="zen-slider-block" title="Contrasto / Opacità sfumatura">
+                          <div class="zen-mini-meta">
+                            <span>Opacità</span>
+                            <span id="zen-contrast-val">85%</span>
+                          </div>
+                          <div id="zen-contrast-slider" class="zen-wavy-slider">
+                            <svg class="zen-wavy-svg" viewBox="0 0 200 28" preserveAspectRatio="none">
+                              <path class="zen-wavy-track" d="M 4 14 Q 12 4, 20 14 T 36 14 T 52 14 T 68 14 T 84 14 T 100 14 T 116 14 T 132 14 T 148 14 T 164 14 T 180 14 T 196 14" />
+                            </svg>
+                            <div id="zen-contrast-thumb" class="zen-wavy-thumb"></div>
+                          </div>
+                        </div>
+
+                        <div class="zen-dial-block" title="Texture / Grain (trascina o doppio clic per azzerare)">
+                          <div class="zen-mini-meta">
+                            <span>Grain</span>
+                            <span id="zen-grain-val">18%</span>
+                          </div>
+                          <div id="zen-grain-dial" class="zen-grain-dial">
+                            <div class="zen-dial-ticks"></div>
+                            <div id="zen-dial-knob" class="zen-dial-knob">
+                              <span class="zen-dial-needle"></span>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="zen-angle-row">
+                        <span class="zen-mini-label">Angolo</span>
+                        <input type="range" id="zen-angle-range" class="zen-range" min="0" max="360" step="1" />
+                        <span id="zen-angle-val" class="zen-mini-val">135°</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- TAB: BARRA & APP -->
+              <div class="tab-panel" data-panel="barra">
+                <div class="settings-group">
+                  <div class="settings-group-title">Barra degli strumenti</div>
+                  <div class="settings-card">
+                    <div class="setting-row setting-row-col">
+                      <div class="setting-info">
+                        <div class="setting-label">Elementi e ordine</div>
+                        <div class="setting-desc">Tieni premuto e trascina per riordinare. Disattiva un elemento per spostarlo nel menu ⋮</div>
+                      </div>
+                      <div id="toolbar-items-list" class="reorder-list"></div>
+                    </div>
+
+                    <div class="setting-row">
+                      <div class="setting-info">
+                        <div class="setting-label">Mostra etichette nel selettore visualizzazione</div>
+                        <div class="setting-desc">Mostra "Desktop" e "Mobile" accanto alle icone (si nascondono automaticamente su finestre strette)</div>
+                      </div>
+                      <label class="switch">
+                        <input type="checkbox" id="set-show-view-mode-labels" />
+                        <span class="slider"></span>
+                      </label>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="settings-group">
+                  <div class="settings-group-title">App esterne</div>
+                  <div class="settings-card">
+                    <div class="setting-row">
+                      <div class="setting-info">
+                        <div class="setting-label">Mostra sempre in un menu a tendina</div>
+                        <div class="setting-desc">Raggruppa sempre le scorciatoie app in un unico pulsante, anche a finestra larga</div>
+                      </div>
+                      <label class="switch">
+                        <input type="checkbox" id="set-apps-always-in-menu" />
+                        <span class="slider"></span>
+                      </label>
+                    </div>
+
+                    <div class="setting-row setting-row-col">
+                      <div class="setting-info">
+                        <div class="setting-label">Scorciatoie rapide</div>
+                        <div class="setting-desc">Tieni premuto e trascina per riordinare. Aggiungi eseguibili (.exe) o collegamenti (.lnk) locali</div>
+                      </div>
+                      <div id="external-apps-list" class="reorder-list"></div>
+                      <div class="reorder-list-footer">
+                        <button type="button" id="btn-add-external-app" class="btn-secondary">
+                          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <line x1="12" y1="5" x2="12" y2="19" />
+                            <line x1="5" y1="12" x2="19" y2="12" />
+                          </svg>
+                          <span>Aggiungi app...</span>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- TAB: AUDIO & DOWNLOAD -->
+              <div class="tab-panel" data-panel="audio-download">
+                <div class="settings-group">
+                  <div class="settings-group-title">Dispositivi Audio</div>
+                  <div class="settings-card">
+                    <div class="setting-row">
+                      <div class="setting-info">
+                        <div class="setting-label">Dispositivo Input (Microfono)</div>
+                        <div class="setting-desc">Associato automaticamente a Gemini Live e dettatura</div>
+                      </div>
+                      <div id="select-audio-input" class="custom-select-mount"></div>
+                    </div>
+
+                    <div class="setting-row">
+                      <div class="setting-info">
+                        <div class="setting-label">Dispositivo Output (Altoparlanti)</div>
+                        <div class="setting-desc">Associato automaticamente alla riproduzione vocale</div>
+                      </div>
+                      <div id="select-audio-output" class="custom-select-mount"></div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="settings-group">
+                  <div class="settings-group-title">Download</div>
+                  <div class="settings-card">
+                    <div class="setting-row">
+                      <div class="setting-info">
+                        <div class="setting-label">Modalità Download</div>
+                        <div class="setting-desc">Scegli se usare la cartella predefinita, un percorso personalizzato o chiedere ogni volta</div>
+                      </div>
+                      <div id="select-download-mode" class="custom-select-mount"></div>
+                    </div>
+
+                    <div class="setting-row" id="row-download-path">
+                      <div class="setting-info">
+                        <div class="setting-label">Cartella Download</div>
+                        <div class="setting-desc" id="desc-download-path">Percorso predefinito per file e immagini scaricate</div>
+                      </div>
+                      <div class="path-input-group">
+                        <input type="text" id="set-download-path" class="text-input path-input" />
+                        <button type="button" id="btn-browse-download" class="icon-inline-btn" title="Scegli cartella in Esplora Risorse" aria-label="Scegli cartella">
+                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
+                          </svg>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- TAB: PRIVACY E AUTORIZZAZIONI -->
+              <div class="tab-panel" data-panel="privacy">
+                <div class="settings-group">
+                  <div class="settings-group-title">Permessi concessi al sito</div>
+                  <div class="settings-card">
+                    <div class="setting-row">
+                      <div class="setting-info">
+                        <div class="setting-label">Microfono</div>
+                        <div class="setting-desc">Gestisci l'accesso di Gemini al microfono</div>
+                      </div>
+                      <div id="select-perm-mic" class="custom-select-mount"></div>
+                    </div>
+
+                    <div class="setting-row">
+                      <div class="setting-info">
+                        <div class="setting-label">Fotocamera</div>
+                        <div class="setting-desc">Gestisci l'accesso di Gemini alla webcam</div>
+                      </div>
+                      <div id="select-perm-cam" class="custom-select-mount"></div>
+                    </div>
+
+                    <div class="setting-row">
+                      <div class="setting-info">
+                        <div class="setting-label">Condivisione schermo</div>
+                        <div class="setting-desc">Gestisci la cattura dello schermo per Gemini Live</div>
+                      </div>
+                      <div id="select-perm-screen" class="custom-select-mount"></div>
+                    </div>
+
+                    <div class="setting-row">
+                      <div class="setting-info">
+                        <div class="setting-label">Appunti</div>
+                        <div class="setting-desc">Gestisci la lettura degli appunti di sistema</div>
+                      </div>
+                      <div id="select-perm-clipboard" class="custom-select-mount"></div>
+                    </div>
+
+                    <div class="setting-row">
+                      <div class="setting-info">
+                        <div class="setting-label">Notifiche</div>
+                        <div class="setting-desc">Gestisci le notifiche desktop dal sito</div>
+                      </div>
+                      <div id="select-perm-notif" class="custom-select-mount"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- TAB: SCORCIATOIE -->
+              <div class="tab-panel" data-panel="scorciatoie">
+                <div class="settings-group">
+                  <div class="settings-group-title">Gemini Web — Generale</div>
+                  <div class="settings-card">
+                    <div class="setting-row">
+                      <div class="setting-info">
+                        <div class="setting-label">Nuova chat</div>
+                        <div class="setting-desc">Apre subito una nuova conversazione su Gemini</div>
+                      </div>
+                      <div class="shortcut-keys">
+                        <kbd class="keycap">Ctrl</kbd>
+                        <span class="shortcut-plus">+</span>
+                        <kbd class="keycap">Shift</kbd>
+                        <span class="shortcut-plus">+</span>
+                        <kbd class="keycap">O</kbd>
+                      </div>
+                    </div>
+
+                    <div class="setting-row">
+                      <div class="setting-info">
+                        <div class="setting-label">Cerca nelle chat</div>
+                        <div class="setting-desc">Apre la ricerca rapida delle conversazioni</div>
+                      </div>
+                      <div class="shortcut-keys">
+                        <kbd class="keycap">Ctrl</kbd>
+                        <span class="shortcut-plus">+</span>
+                        <kbd class="keycap">Shift</kbd>
+                        <span class="shortcut-plus">+</span>
+                        <kbd class="keycap">K</kbd>
+                      </div>
+                    </div>
+
+                    <div class="setting-row">
+                      <div class="setting-info">
+                        <div class="setting-label">Apri o chiudi la barra laterale</div>
+                        <div class="setting-desc">Mostra o nasconde il pannello laterale delle chat</div>
+                      </div>
+                      <div class="shortcut-keys">
+                        <kbd class="keycap">Ctrl</kbd>
+                        <span class="shortcut-plus">+</span>
+                        <kbd class="keycap">\</kbd>
+                      </div>
+                    </div>
+
+                    <div class="setting-row">
+                      <div class="setting-info">
+                        <div class="setting-label">Vai al campo del prompt</div>
+                        <div class="setting-desc">Sposta il cursore direttamente nella casella di testo</div>
+                      </div>
+                      <div class="shortcut-keys">
+                        <kbd class="keycap">Shift</kbd>
+                        <span class="shortcut-plus">+</span>
+                        <kbd class="keycap">Esc</kbd>
+                      </div>
+                    </div>
+
+                    <div class="setting-row">
+                      <div class="setting-info">
+                        <div class="setting-label">Avvia o interrompi la dettatura</div>
+                        <div class="setting-desc">Attiva o ferma l'input vocale nel prompt</div>
+                      </div>
+                      <div class="shortcut-keys">
+                        <kbd class="keycap">Ctrl</kbd>
+                        <span class="shortcut-plus">+</span>
+                        <kbd class="keycap">Shift</kbd>
+                        <span class="shortcut-plus">+</span>
+                        <kbd class="keycap">D</kbd>
+                      </div>
+                    </div>
+
+                    <div class="setting-row">
+                      <div class="setting-info">
+                        <div class="setting-label">Cambia modello</div>
+                        <div class="setting-desc">Apre il selettore del modello Gemini</div>
+                      </div>
+                      <div class="shortcut-keys">
+                        <kbd class="keycap">Ctrl</kbd>
+                        <span class="shortcut-plus">+</span>
+                        <kbd class="keycap">Shift</kbd>
+                        <span class="shortcut-plus">+</span>
+                        <kbd class="keycap">M</kbd>
+                      </div>
+                    </div>
+
+                    <div class="setting-row">
+                      <div class="setting-info">
+                        <div class="setting-label">Mostra scorciatoie da tastiera</div>
+                        <div class="setting-desc">Apre il pannello scorciatoie integrato sul sito</div>
+                      </div>
+                      <div class="shortcut-keys">
+                        <kbd class="keycap">Ctrl</kbd>
+                        <span class="shortcut-plus">+</span>
+                        <kbd class="keycap">/</kbd>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="settings-group">
+                  <div class="settings-group-title">Gemini Web — Campo del prompt</div>
+                  <div class="settings-card">
+                    <div class="setting-row">
+                      <div class="setting-info">
+                        <div class="setting-label">Invia messaggio</div>
+                        <div class="setting-desc">Invia il prompt corrente nella chat</div>
+                      </div>
+                      <div class="shortcut-keys">
+                        <kbd class="keycap">Enter</kbd>
+                      </div>
+                    </div>
+
+                    <div class="setting-row">
+                      <div class="setting-info">
+                        <div class="setting-label">Aggiungi una nuova riga</div>
+                        <div class="setting-desc">Vai a capo senza inviare il messaggio</div>
+                      </div>
+                      <div class="shortcut-keys">
+                        <kbd class="keycap">Shift</kbd>
+                        <span class="shortcut-plus">+</span>
+                        <kbd class="keycap">Enter</kbd>
+                      </div>
+                    </div>
+
+                    <div class="setting-row">
+                      <div class="setting-info">
+                        <div class="setting-label">Interrompi risposta</div>
+                        <div class="setting-desc">Ferma la generazione in corso</div>
+                      </div>
+                      <div class="shortcut-keys">
+                        <kbd class="keycap">Esc</kbd>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="settings-group">
+                  <div class="settings-group-title">Gemini Desktop (integrate nell'app)</div>
+                  <div class="settings-card">
+                    <div class="setting-row">
+                      <div class="setting-info">
+                        <div class="setting-label">Sempre in primo piano</div>
+                        <div class="setting-desc">Fissa o sgancia la finestra sopra le altre applicazioni</div>
+                      </div>
+                      <div class="shortcut-keys">
+                        <kbd class="keycap">Ctrl</kbd>
+                        <span class="shortcut-plus">+</span>
+                        <kbd class="keycap">Shift</kbd>
+                        <span class="shortcut-plus">+</span>
+                        <kbd class="keycap">P</kbd>
+                      </div>
+                    </div>
+
+                    <div class="setting-row">
+                      <div class="setting-info">
+                        <div class="setting-label">Nascondi nell'area di notifica</div>
+                        <div class="setting-desc">Riduce rapidamente la finestra nel System Tray</div>
+                      </div>
+                      <div class="shortcut-keys">
+                        <kbd class="keycap">Shift</kbd>
+                        <span class="shortcut-plus">+</span>
+                        <kbd class="keycap">Esc</kbd>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="shortcuts-note">
+                    La scorciatoia globale per richiamare l'app da qualsiasi finestra si configura in <strong>Generali</strong>.
+                  </div>
+                </div>
+              </div>
+
+              <!-- TAB: SVILUPPATORE -->
+              <div class="tab-panel" data-panel="sviluppatore">
+                <div class="settings-group">
+                  <div class="settings-group-title">Stato &amp; azioni rapide</div>
+                  <div class="settings-card">
+                    <div class="setting-row">
+                      <div class="setting-info">
+                        <div class="setting-label">Stato ciclo di vita</div>
+                        <div class="setting-desc" id="dev-status-desc">Monitoraggio runtime del processo nativo e di WebView2</div>
+                      </div>
+                      <div class="dev-status-actions">
+                        <span id="dev-lifecycle-badge" class="dev-status-badge is-active">
+                          <span class="dev-status-dot"></span>
+                          <span id="dev-lifecycle-text">Attiva</span>
+                        </span>
+                        <button type="button" id="btn-force-freeze" class="btn-secondary">Forza Freeze ora</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="settings-group">
+                  <div class="settings-group-title">Gestione Tray &amp; Sospensione</div>
+                  <div class="settings-card">
+                    <div class="setting-row">
+                      <div class="setting-info">
+                        <div class="setting-label">Mantieni sempre attiva nel tray</div>
+                        <div class="setting-desc">Disabilita sospensione, blocco rete e freeze profondo quando la finestra è nascosta</div>
+                      </div>
+                      <label class="switch">
+                        <input type="checkbox" id="set-tray-always-active" />
+                        <span class="slider"></span>
+                      </label>
+                    </div>
+
+                    <div class="setting-row" id="row-deep-freeze-time">
+                      <div class="setting-info">
+                        <div class="setting-label">Tempo prima del freeze profondo</div>
+                        <div class="setting-desc">Imposta 0 per eseguire il freeze immediatamente alla chiusura nel tray</div>
+                      </div>
+                      <div class="dev-time-group">
+                        <input type="number" id="set-deep-freeze-val" class="dev-num-input" min="0" step="1" inputmode="numeric" />
+                        <div class="dev-unit-toggle" id="deep-freeze-unit-toggle" role="group" aria-label="Unità tempo freeze">
+                          <button type="button" class="dev-unit-btn" data-unit="s">s</button>
+                          <button type="button" class="dev-unit-btn active" data-unit="m">min</button>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="setting-row">
+                      <div class="setting-info">
+                        <div class="setting-label">Pulizia aggressiva RAM (WebView2)</div>
+                        <div class="setting-desc">Esegue il trim della memoria anche sui processi figli msedgewebview2.exe</div>
+                      </div>
+                      <label class="switch">
+                        <input type="checkbox" id="set-aggressive-ram-trim" />
+                        <span class="slider"></span>
+                      </label>
+                    </div>
+
+                    <div class="setting-row">
+                      <div class="setting-info">
+                        <div class="setting-label">Rispetta download attivi</div>
+                        <div class="setting-desc">Evita blocco rete e freeze profondo finché ci sono download in corso</div>
+                      </div>
+                      <label class="switch">
+                        <input type="checkbox" id="set-respect-downloads" />
+                        <span class="slider"></span>
+                      </label>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="settings-group">
+                  <div class="settings-group-title">Rete nel tray</div>
+                  <div class="settings-card">
+                    <div class="setting-row">
+                      <div class="setting-info">
+                        <div class="setting-label">Consenti uso rete nel tray</div>
+                        <div class="setting-desc">Mantiene attive le richieste di rete di WebView2 mentre l'app è nascosta</div>
+                      </div>
+                      <label class="switch">
+                        <input type="checkbox" id="set-tray-network-enabled" />
+                        <span class="slider"></span>
+                      </label>
+                    </div>
+
+                    <div class="setting-row" id="row-net-block-time">
+                      <div class="setting-info">
+                        <div class="setting-label">Tempo prima del blocco rete</div>
+                        <div class="setting-desc" id="desc-net-block-time">Deve essere inferiore o uguale al tempo di freeze profondo</div>
+                      </div>
+                      <div class="dev-time-group">
+                        <input type="number" id="set-net-block-val" class="dev-num-input" min="0" step="1" inputmode="numeric" />
+                        <div class="dev-unit-toggle" id="net-block-unit-toggle" role="group" aria-label="Unità tempo rete">
+                          <button type="button" class="dev-unit-btn" data-unit="s">s</button>
+                          <button type="button" class="dev-unit-btn active" data-unit="m">min</button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="settings-group">
+                  <div class="settings-group-title">Tempi di scomparsa notifiche</div>
+                  <div class="settings-card">
+                    <div class="setting-row">
+                      <div class="setting-info">
+                        <div class="setting-label">Download completato</div>
+                        <div class="setting-desc">Imposta 0 per lasciarla visibile finché non viene chiusa</div>
+                      </div>
+                      <div class="dev-time-group">
+                        <input type="number" id="set-notif-dl-completed-secs" class="dev-num-input" min="0" max="120" step="1" inputmode="numeric" />
+                        <span class="dev-num-unit">s</span>
+                      </div>
+                    </div>
+
+                    <div class="setting-row">
+                      <div class="setting-info">
+                        <div class="setting-label">Download annullato o interrotto</div>
+                        <div class="setting-desc">Durata dell'avviso per download fermati o falliti (0 = persistente)</div>
+                      </div>
+                      <div class="dev-time-group">
+                        <input type="number" id="set-notif-dl-error-secs" class="dev-num-input" min="0" max="120" step="1" inputmode="numeric" />
+                        <span class="dev-num-unit">s</span>
+                      </div>
+                    </div>
+
+                    <div class="setting-row">
+                      <div class="setting-info">
+                        <div class="setting-label">Notifiche informative</div>
+                        <div class="setting-desc">Durata degli avvisi di sistema e messaggi di stato (0 = persistente)</div>
+                      </div>
+                      <div class="dev-time-group">
+                        <input type="number" id="set-notif-info-secs" class="dev-num-input" min="0" max="120" step="1" inputmode="numeric" />
+                        <span class="dev-num-unit">s</span>
+                      </div>
+                    </div>
+
+                    <div class="setting-row">
+                      <div class="setting-info">
+                        <div class="setting-label">Aggiornamenti disponibili</div>
+                        <div class="setting-desc">Durata dell'avviso quando viene trovata una nuova versione (0 = persistente)</div>
+                      </div>
+                      <div class="dev-time-group">
+                        <input type="number" id="set-notif-update-secs" class="dev-num-input" min="0" max="120" step="1" inputmode="numeric" />
+                        <span class="dev-num-unit">s</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="settings-group">
+                  <div class="settings-group-title">Strumenti di debug</div>
+                  <div class="settings-card">
+                    <div class="setting-row">
+                      <div class="setting-info">
+                        <div class="setting-label">Abilita DevTools WebView2 (F12)</div>
+                        <div class="setting-desc">Consente di aprire gli strumenti sviluppatore sulla vista Gemini</div>
+                      </div>
+                      <label class="switch">
+                        <input type="checkbox" id="set-devtools-enabled" />
+                        <span class="slider"></span>
+                      </label>
+                    </div>
+
+                    <div class="setting-row">
+                      <div class="setting-info">
+                        <div class="setting-label">Log di debug dettagliati</div>
+                        <div class="setting-desc">Registra su console le transizioni di sospensione, rete, freeze e trim RAM</div>
+                      </div>
+                      <label class="switch">
+                        <input type="checkbox" id="set-debug-logging" />
+                        <span class="slider"></span>
+                      </label>
+                    </div>
+
+                    <div class="setting-row">
+                      <div class="setting-info">
+                        <div class="setting-label">Simulazione notifiche</div>
+                        <div class="setting-desc" id="dev-test-notif-desc">Invia una notifica casuale per testare aspetto e azioni rapide</div>
+                      </div>
+                      <button id="test-notification-btn" class="btn-secondary" type="button">Testa notifica</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- TAB: INFORMAZIONI -->
+              <div class="tab-panel" data-panel="info">
+                <div class="info-card">
+                  <div class="info-header">
+                    <img id="info-brand-icon" class="info-spark" src="icons/color.png" width="28" height="28" alt="" draggable="false" />
+                    <div>
+                      <div class="info-title">Gemini Desktop</div>
+                      <div class="info-version">Versione 0.1.0</div>
+                    </div>
+                  </div>
+                  <div class="info-desc">Client desktop leggero per Google Gemini basato su Tauri v2 + WebView2.</div>
+                  <div class="info-actions">
+                    <button id="check-updates-btn" class="primary-btn" type="button">Verifica disponibilità aggiornamenti</button>
+                  </div>
+                  <div id="update-status-msg" class="info-status"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Barra fissa salvataggio -->
+            <footer id="unsaved-bar" class="unsaved-bar" hidden>
+              <div class="unsaved-msg">
+                <span class="unsaved-dot"></span>
+                <span>Hai modifiche non salvate</span>
+              </div>
+              <div class="unsaved-actions">
+                <button type="button" id="discard-settings-btn" class="btn-secondary">Annulla</button>
+                <button type="button" id="save-settings-btn" class="btn-primary">Salva modifiche</button>
+              </div>
+            </footer>
+          </section>
+        </div>
+      </div>
+    </div>
+
+    <script src="settings.js"></script>
+  </body>
+</html>
