@@ -23,12 +23,16 @@ jobs:
         with:
           workspaces: "./src-tauri -> target"
 
-      - name: Install Tauri CLI
-        run: cargo install tauri-cli --version "^2" --locked
-
-      - name: Build and publish release
+      - name: Build and publish Tauri release
+        uses: tauri-apps/tauri-action@v0
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
           TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
-        run: cargo tauri build
+        with:
+          tagName: v__VERSION__
+          releaseName: "Gemini Desktop v__VERSION__"
+          releaseBody: "Nuova release di Gemini Desktop per Windows 11. Consulta le note di versione e aggiorna automaticamente dall'app."
+          releaseDraft: false
+          prerelease: false
+          includeUpdaterJson: true
