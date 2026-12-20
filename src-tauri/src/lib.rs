@@ -30,6 +30,9 @@ pub fn run() {
 
     let loaded_settings = settings::AppSettings::load();
     let autostart_enabled = loaded_settings.autostart;
+    let auto_check_updates = loaded_settings.auto_check_updates;
+    let update_check_delay_secs = loaded_settings.update_check_delay_secs;
+    let debug_logging_enabled = loaded_settings.debug_logging;
     let initial_shortcut = loaded_settings.global_shortcut.clone();
     let initial_icon = icons::normalize_icon_id(&loaded_settings.app_icon).to_string();
     let saved_win_state = window_state::SavedWindowState::load();
@@ -222,6 +225,24 @@ pub fn run() {
             tray::setup_tray(app, &initial_icon)?;
             icons::apply_runtime_icon(app.handle(), &initial_icon);
             let _ = icons::materialize_ico(&initial_icon);
+
+            // Optional delayed auto-check for updates on startup
+            if auto_check_updates {
+                let update_app = app.handle().clone();
+                let delay = std::time::Duration::from_secs(update_check_delay_secs as u64);
+                std::thread::spawn(move || {
+                    if !delay.is_zero() {
+                        std::thread::sleep(delay);
+                    }
+                    tauri::async_runtime::spawn(async move {
+                        if let Err(err) = commands::check_for_updates(update_app).await {
+                            if debug_logging_enabled {
+                                eprintln!("[Gemini Desktop] auto update check failed: {}", err);
+                            }
+                        }
+                    });
+                });
+            }
 
             // Fast resize & theme sync (zero eval() during resize)
             let event_app = app.handle().clone();

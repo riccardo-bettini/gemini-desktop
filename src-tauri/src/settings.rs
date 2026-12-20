@@ -142,6 +142,10 @@ pub struct AppSettings {
     // Generali
     pub autostart: bool,
     pub hide_on_close: bool,
+    #[serde(default = "default_true")]
+    pub auto_check_updates: bool,
+    #[serde(default = "default_update_check_delay_secs")]
+    pub update_check_delay_secs: u32,
     #[serde(default = "default_deep_freeze_minutes")]
     pub deep_freeze_minutes: u32,
     // Sviluppatore & gestione tray
@@ -237,6 +241,10 @@ pub fn default_notif_update_secs() -> u32 {
     7
 }
 
+pub fn default_update_check_delay_secs() -> u32 {
+    10
+}
+
 pub fn normalize_developer_settings(settings: &mut AppSettings) -> bool {
     let mut changed = false;
     // Keep legacy deep_freeze_minutes roughly in sync for backwards compatibility
@@ -263,6 +271,10 @@ pub fn normalize_developer_settings(settings: &mut AppSettings) -> bool {
             *secs = 120;
             changed = true;
         }
+    }
+    if settings.update_check_delay_secs > 300 {
+        settings.update_check_delay_secs = 300;
+        changed = true;
     }
     changed
 }
@@ -336,6 +348,8 @@ impl Default for AppSettings {
 
             autostart: false,
             hide_on_close: true,
+            auto_check_updates: true,
+            update_check_delay_secs: default_update_check_delay_secs(),
             deep_freeze_minutes: default_deep_freeze_minutes(),
             tray_always_active: false,
             deep_freeze_seconds: default_deep_freeze_seconds(),

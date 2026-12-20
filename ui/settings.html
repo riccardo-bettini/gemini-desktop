@@ -159,6 +159,17 @@
                         <span class="slider"></span>
                       </label>
                     </div>
+
+                    <div class="setting-row">
+                      <div class="setting-info">
+                        <div class="setting-label">Verifica aggiornamenti all'avvio</div>
+                        <div class="setting-desc">Controlla automaticamente se sono disponibili nuove versioni all'apertura dell'app</div>
+                      </div>
+                      <label class="switch">
+                        <input type="checkbox" id="set-auto-check-updates" />
+                        <span class="slider"></span>
+                      </label>
+                    </div>
                   </div>
                 </div>
 
@@ -841,6 +852,22 @@
                 </div>
 
                 <div class="settings-group">
+                  <div class="settings-group-title">Aggiornamenti</div>
+                  <div class="settings-card">
+                    <div class="setting-row" id="row-update-check-delay">
+                      <div class="setting-info">
+                        <div class="setting-label">Ritardo controllo aggiornamenti all'avvio</div>
+                        <div class="setting-desc">Attesa in secondi dopo l'apertura prima di cercare nuove versioni (0 = immediato)</div>
+                      </div>
+                      <div class="dev-time-group">
+                        <input type="number" id="set-update-check-delay-secs" class="dev-num-input" min="0" max="300" step="1" inputmode="numeric" />
+                        <span class="dev-num-unit">s</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="settings-group">
                   <div class="settings-group-title">Strumenti di debug</div>
                   <div class="settings-card">
                     <div class="setting-row">
@@ -883,7 +910,7 @@
                     <img id="info-brand-icon" class="info-spark" src="icons/color.png" width="28" height="28" alt="" draggable="false" />
                     <div>
                       <div class="info-title">Gemini Desktop</div>
-                      <div class="info-version">Versione 0.1.0</div>
+                      <div class="info-version">Versione 1.0.0</div>
                     </div>
                   </div>
                   <div class="info-desc">Client desktop leggero per Google Gemini basato su Tauri v2 + WebView2.</div>

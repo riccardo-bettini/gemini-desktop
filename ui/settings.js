@@ -24,6 +24,7 @@
   // --- Controls ---
   const elAutostart = document.getElementById("set-autostart");
   const elHideOnClose = document.getElementById("set-hide-on-close");
+  const elAutoCheckUpdates = document.getElementById("set-auto-check-updates");
   const elShowViewModeLabels = document.getElementById("set-show-view-mode-labels");
   const elAppsAlwaysInMenu = document.getElementById("set-apps-always-in-menu");
   const elToolbarItemsList = document.getElementById("toolbar-items-list");
@@ -114,6 +115,8 @@
   const elNotifDlErrorSecs = document.getElementById("set-notif-dl-error-secs");
   const elNotifInfoSecs = document.getElementById("set-notif-info-secs");
   const elNotifUpdateSecs = document.getElementById("set-notif-update-secs");
+  const rowUpdateCheckDelay = document.getElementById("row-update-check-delay");
+  const elUpdateCheckDelaySecs = document.getElementById("set-update-check-delay-secs");
   let freezeUnit = "m";
   let netBlockUnit = "m";
 
@@ -391,6 +394,12 @@
     if (elNotifUpdateSecs) {
       elNotifUpdateSecs.value = String(Math.max(0, Math.min(120, parseInt(s.notif_update_secs ?? 7, 10) || 0)));
     }
+    const autoCheckOn = s.auto_check_updates !== false;
+    if (rowUpdateCheckDelay) rowUpdateCheckDelay.classList.toggle("is-disabled", !autoCheckOn);
+    if (elUpdateCheckDelaySecs) {
+      elUpdateCheckDelaySecs.disabled = !autoCheckOn;
+      elUpdateCheckDelaySecs.value = String(Math.max(0, Math.min(300, parseInt(s.update_check_delay_secs ?? 10, 10) || 0)));
+    }
 
     if (rowDeepFreezeTime) rowDeepFreezeTime.classList.toggle("is-disabled", alwaysActive);
     if (elDeepFreezeVal) {
@@ -502,12 +511,12 @@
     });
   }
 
-  function bindNotifSecsInput(el, fieldKey) {
+  function bindNotifSecsInput(el, fieldKey, maxVal = 120) {
     if (!el) return;
     const apply = (clampDisplay) => {
       if (!draftSettings) return;
       const raw = parseInt(el.value, 10);
-      const val = Number.isFinite(raw) ? Math.max(0, Math.min(120, raw)) : 0;
+      const val = Number.isFinite(raw) ? Math.max(0, Math.min(maxVal, raw)) : 0;
       draftSettings[fieldKey] = val;
       if (clampDisplay) el.value = String(val);
       markChanged();
@@ -520,6 +529,7 @@
   bindNotifSecsInput(elNotifDlErrorSecs, "notif_download_error_secs");
   bindNotifSecsInput(elNotifInfoSecs, "notif_info_secs");
   bindNotifSecsInput(elNotifUpdateSecs, "notif_update_secs");
+  bindNotifSecsInput(elUpdateCheckDelaySecs, "update_check_delay_secs", 300);
 
   if (deepFreezeUnitToggle) {
     deepFreezeUnitToggle.querySelectorAll(".dev-unit-btn").forEach((btn) => {
@@ -1097,6 +1107,7 @@
   function populateForm(s) {
     elAutostart.checked = Boolean(s.autostart);
     elHideOnClose.checked = Boolean(s.hide_on_close);
+    if (elAutoCheckUpdates) elAutoCheckUpdates.checked = s.auto_check_updates !== false;
     syncShortcutSelect(s.global_shortcut);
     elDisableFullscreen.checked = Boolean(s.disable_shortcut_fullscreen);
 
@@ -1220,6 +1231,13 @@
     draftSettings.hide_on_close = elHideOnClose.checked;
     markChanged();
   });
+  if (elAutoCheckUpdates) {
+    elAutoCheckUpdates.addEventListener("change", () => {
+      draftSettings.auto_check_updates = elAutoCheckUpdates.checked;
+      syncDeveloperUI(draftSettings);
+      markChanged();
+    });
+  }
   if (elShowViewModeLabels) {
     elShowViewModeLabels.addEventListener("change", () => {
       draftSettings.show_view_mode_labels = elShowViewModeLabels.checked;
@@ -1984,7 +2002,7 @@
       if (res && res.available) {
         updateStatusMsg.textContent = `Nuova versione disponibile: v${res.version} (attuale v${res.current_version}).`;
       } else {
-        updateStatusMsg.textContent = `Hai già l'ultima versione (v${res?.current_version || "0.1.0"}).`;
+        updateStatusMsg.textContent = `Hai già l'ultima versione (v${res?.current_version || "1.0.0"}).`;
       }
     } catch (err) {
       updateStatusMsg.textContent = typeof err === "string" ? err : "Impossibile verificare gli aggiornamenti.";
